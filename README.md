@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<img src="public/logo.svg" alt="Foundry Packages Viewer" width="200" height="200">
 
-## Getting Started
+# Foundry Packages Viewer
 
-First, run the development server:
+This is a web application built with [Bun](https://bun.sh/), [Tailwind CSS v4](https://tailwindcss.com/), and [DaisyUI](https://daisyui.com/). It serves as a viewer for Foundry VTT packages.
 
+## Getting Started Locally
+
+### 1. Clone or Fork
+It is highly recommended to **fork** this repository to your own GitHub account if you plan to deploy it via Vercel.
+To clone locally:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
+Make sure you have [Bun](https://bun.sh/) installed, then run:
+```bash
+bun install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Run Development Server
+```bash
+bun dev
+```
+Navigate to `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Deploying to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+The project is already pre-configured for a zero-config deployment to Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Step-by-step Guide:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Sign in to Vercel**: Go to [Vercel](https://vercel.com/) and sign in using your GitHub account.
+2. **Add New Project**: In your Vercel Dashboard, click **Add New** -> **Project**.
+3. **Import Repository**: Alternatively, import the forked repository from your GitHub account. Click **Import** next to the project name.
+4. **Configure Project**:
+   - **Framework Preset**: Vercel will automatically detect **Next.js**. Leave it as is.
+   - **Build Command**: Leave as default (`next build` or `bun run build`). Vercel properly detects Bun now.
+   - **Install Command**: Leave as default (`bun install`).
+   - **Output Directory**: Leave as default.
+5. **Deploy**: Click the **Deploy** button. Wait for Vercel to install dependencies, run the build, and assign your deployment a URL (e.g., `yourapp.vercel.app`).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Your project is now continuously deployed and the proxy API route is fully integrated as a Serverless Function on Vercel!
