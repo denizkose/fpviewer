@@ -2,19 +2,18 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { licenseKey } = await request.json();
+    const { licenseKey, version } = await request.json();
 
     if (!licenseKey) {
       return NextResponse.json({ error: "License key is required" }, { status: 400 });
     }
 
-    const coreVersion = "14";
     const url = "https://foundryvtt.com/_api/packages/get";
 
     const body = {
       // type: "system", // TODO: Add system support
       type: "module",
-      version: coreVersion,
+      version: version,
       license: {
         license: licenseKey.replace(/-/g, "").trim(),
       }

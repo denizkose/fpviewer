@@ -63,7 +63,7 @@ export default function Home() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ licenseKey }),
+        body: JSON.stringify({ licenseKey, version }),
       });
 
       if (!res.ok) {
